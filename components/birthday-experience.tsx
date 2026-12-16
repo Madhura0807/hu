@@ -36,7 +36,7 @@ const artistGroups = [
 
 function Cake() {
   return (
-    <div className="cake-scene" aria-label="A birthday cake with 25 candles">
+    <div className="cake-scene" role="img" aria-label="A birthday cake with 25 candles">
       <div className="cake-glow" />
       <div className="cake-candles" aria-hidden="true">
         {Array.from({ length: 25 }, (_, index) => (
@@ -186,9 +186,11 @@ export function BirthdayExperience() {
 
   return (
     <div className="birthday-app">
-      {scene === 'countdown' && <section className="countdown-screen" aria-live="polite" aria-label={`Counting up to age ${age}`}>
+      {scene === 'countdown' && <section className="countdown-screen" aria-label="Birthday countdown">
         <div className="countdown-grid" />
-        <span className="countdown-label">A NEW CHAPTER BEGINS</span><div className="age-number" key={age}>{String(age).padStart(2, '0')}</div>
+        <span className="countdown-label">A NEW CHAPTER BEGINS</span>
+        <span className="sr-only" aria-live="polite">{age === 25 ? 'Paarth is now 25.' : ''}</span>
+        <div className="age-number" aria-hidden="true" key={age}>{String(age).padStart(2, '0')}</div>
         <div className="countdown-bottom"><span>PAARTH’S STORY</span><span>CHAPTER 25</span></div>
         <span className="countdown-orbit orbit-one" /><span className="countdown-orbit orbit-two" />
       </section>}
